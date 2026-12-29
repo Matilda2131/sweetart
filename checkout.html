@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savikainos pages — SweetART Studija</title>
+    <meta name="description" content="Užsienio pristatymas ir užsakymas">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Užsakymo página SweetART Studija",
+        "description": "Užsakykite unikalius rankų darbo papuošalus iš polimerinio molio"
+    }
+    </script>
+    <style>
+        :root {
+            --bg: #FFF8F0;
+            --bg-pink: #FFF0F3;
+            --bg-green: #F0FAE8;
+            --bg-yellow: #FFFBE8;
+            --bg-purple: #F5F0FF;
+            --text: #2D1B0E;
+            --text-soft: #7A6555;
+            --red: #E8445A;
+            --pink: #F472B6;
+            --green: #4ADE80;
+            --lime: #A3E635;
+            --yellow: #FACC15;
+            --orange: #FB923C;
+            --purple: #A78BFA;
+            --blue: #60A5FA;
+            --accent: #E8445A;
+            --accent-hover: #D13A4E;
+            --border: #F0E6D8;
+            --card: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .fun { font-family: 'Fredoka', sans-serif; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+        h1 { font-size: 2rem; margin-bottom: 1rem; }
+        .order-summary { background: var(--card); padding: 24px; border-radius: 12px; margin-bottom: 32px; }
+        .order-summary p { margin: 8px 0; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; }
+        button { width: 100%; padding: 12px; background: var(--red); color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        button:hover { background: var(--accent-hover); }
+        .cart-total { font-weight: 700; color: var(--red); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Užsakymas ir mokėlis 🎉</h1>
+
+        <div class="order-summary" id="orderSummary">
+            <p>Jūsų krepšelio įvestis:</p>
+            <p><strong>Iš viso:</strong> <span class="cart-total">€0.00</span></p>
+            <p><strong>Prekių kiekis:</strong> <span id="itemCount">0</span></p>
+        </div>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="orderName">Jūsų vardas</label>
+                <input type="text" id="orderName" placeholder="Vardas Pavardė" required>
+            </div>
+            <div class="form-group">
+                <label for="orderEmail">El. paštas</label>
+                <input type="email" id="orderEmail" placeholder="el@pastas.lt" required>
+            </div>
+            <div class="form-group">
+                <label for="orderPhone">Telefonas</label>
+                <input type="tel" id="orderPhone" placeholder="+370 6XX XXXXX" pattern="[+0-9\\s()-]{10,}" required>
+            </div>
+            <div class="form-group">
+                <label for="orderAddress">Adresas (gatvė, numeris)</label>
+                <input type="text" id="orderAddress" placeholder="Pvz. A. Mickevičio g. 12" required>
+            </div>
+            <div class="form-group">
+                <label for="orderCity">Miestas / Districtas</label>
+                <input type="text" id="orderCity" placeholder="Vilnius" required>
+            </div>
+            <button type="submit">Siųsti užsakymą 💌</button>
+        </form>
+
+        <p class="small">Po patvirtinimo mums praleksite į info@sweetartstudija.lt arba praleksite mums Telegram.</p>
+    </div>
+
+    <script>
+        // Populate order summary from local cart if available (simulated)
+        const products = [
+            { id: 1, name: "Aviečių apyrankė", category: "Apyrankės", price: 35, img: "https://picsum.photos/seed/prod-rasp/500/500" },
+            { id: 2, name: "Citrinų auskarai", category: "Auskarai", price: 28, img: "https://picsum.photos/seed/prod-lemon/500/500" },
+            { id: 3, name: "Uogų rinkinys", category: "Rinkiniai", price: 48, img: "https://picsum.photos/seed/prod-berry/500/500" },
+            { id: 4, name: "Gėlių pakabukas", category: "Pakabukai", price: 24, img: "https://picsum.photos/seed/prod-flower/500/500" },
+            { id: 5, name: "Miško žiedas", category: "Žiedai", price: 32, img: "https://picsum.photos/seed/prod-ring/500/500" },
+            { id: 6, name: "Gervogių auskarai", category: "Auskarai", price: 26, img: "https://picsum.photos/seed/prod-black/500/500" },
+            { id: 7, name: "Saulėlydžio karoliai", category: "Karoliai", price: 42, img: "https://picsum.photos/seed/prod-neck/500/500" },
+            { id: 8, name: "Levandų auskarai", category: "Auskarai", price: 24, img: "https://picsum.photos/seed/prod-lav/500/500" },
+            { id: 9, name: "Agrastų apyrankė", category: "Apyrankės", price: 33, img: "https://picsum.photos/seed/prod-goose/500/500" },
+        ];
+
+        const cart = []; // In production this would be from the cart state
+
+        function renderSummary() {
+            const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+            document.querySelector('.cart-total').textContent = `€${total.toFixed(2)}`;
+            const count = cart.reduce((s, c) => s + c.qty, 0);
+            document.getElementById('itemCount').textContent = count;
+        }
+
+        // Simple init – in real app you'd sync with cart state
+        renderSummary();
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            // Here you would send data to your backend / email / Telegram
+            alert('Užsakymas išsiųstas! Aš įsimetame jūsų duomenis ir su kuriais išsaugame.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
